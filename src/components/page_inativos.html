@@ -1,0 +1,16 @@
+<!-- PAGE: INATIVOS -->
+<section id="pg-inativos" class="pg">
+  <div class="pgh">
+    <div class="pgh-l"><div class="pgh-eyebrow" style="color:var(--red)">Reativação de Clientes</div><h1 class="pgh-title">Clientes Inativos</h1><p class="pgh-sub" id="inat-sub">Clientes sem pedido há 15 dias ou mais</p></div>
+    <div class="pgh-r">
+      <select class="fi" style="width:auto" onchange="filterInat(this.value)" id="inat-sel">
+        <option value="">Todos os inativos</option>
+        <option value="urgente">Urgente — mais de 30 dias</option>
+        <option value="atencao">Atenção — 20 a 30 dias</option>
+        <option value="normal">Normal — 15 a 20 dias</option>
+      </select>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px" id="inat-kpis"></div>
+  <div id="inat-list"></div>
+</section>

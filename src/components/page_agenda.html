@@ -1,0 +1,11 @@
+<!-- PAGE: AGENDA -->
+<section id="pg-agenda" class="pg">
+  <div class="pgh">
+    <div class="pgh-l"><div class="pgh-eyebrow">Planejamento</div><h1 class="pgh-title">Agenda</h1><p class="pgh-sub" id="ag-date">Carregando...</p></div>
+    <div class="pgh-r"><button class="btn btn-p btn-sm" onclick="openModalAnotacao()">+ Nova Anotação</button></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card"><div class="card-hdr"><span class="card-title"><span class="card-ic ci-b"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="15" rx="2" stroke="var(--blu)" stroke-width="1.6"/><path d="M14 1v4M6 1v4M2 8h16" stroke="var(--blu)" stroke-width="1.6" stroke-linecap="round"/></svg></span>Hoje</span></div><div id="ag-today"></div></div>
+    <div class="card"><div class="card-hdr"><span class="card-title"><span class="card-ic ci-a"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="var(--amb)" stroke-width="1.6"/><path d="M10 6v4l2.5 2.5" stroke="var(--amb)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Próximos Dias</span></div><div id="ag-next"></div></div>
+  </div>
+</section>

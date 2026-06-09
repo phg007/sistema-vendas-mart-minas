@@ -1,0 +1,15 @@
+<!-- PAGE: CLIENTES -->
+<section id="pg-clientes" class="pg">
+  <div class="pgh">
+    <div class="pgh-l"><div class="pgh-eyebrow">Carteira</div><h1 class="pgh-title">Clientes</h1><p class="pgh-sub"><span id="cl-total">0</span> clientes na carteira</p></div>
+    <div class="pgh-r">
+      <input class="fi" id="cl-search" placeholder="Buscar..." oninput="filterCL(this.value)" style="width:180px">
+      <button class="btn btn-s btn-sm" onclick="filterCrv('')">Todos</button>
+      <button class="btn btn-gl btn-sm" onclick="filterCrv('A')">Curva A</button>
+      <button class="btn btn-gl btn-sm" onclick="filterCrv('B')">Curva B</button>
+      <button class="btn btn-al btn-sm" onclick="filterCrv('C')">Curva C</button>
+      <button class="btn btn-p btn-sm" onclick="go('cadastro-cliente')">Novo Cliente</button>
+    </div>
+  </div>
+  <div class="cl-grid" id="cl-grid"></div>
+</section>

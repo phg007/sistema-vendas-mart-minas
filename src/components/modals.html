@@ -1,0 +1,83 @@
+<!-- MODALS -->
+<!-- Cotação -->
+<div class="modal-ov" id="modal-quote">
+  <div class="modal-box">
+    <div class="modal-hdr"><div><div class="modal-title">Cotação Mart Minas</div><div class="modal-sub" id="q-date"></div></div><button class="modal-close" onclick="closeM('modal-quote')">&#x2715;</button></div>
+    <div class="modal-body">
+      <div class="steps">
+        <div class="step"><div class="step-c done">&#x2713;</div><div class="step-lbl">Cotação</div></div>
+        <div class="step"><div class="step-c curr">2</div><div class="step-lbl">Confirmação</div></div>
+        <div class="step"><div class="step-c">3</div><div class="step-lbl">Faturamento</div></div>
+        <div class="step"><div class="step-c">4</div><div class="step-lbl">Entrega</div></div>
+      </div>
+      <div class="meta2">
+        <div class="mf"><div class="mf-l">N° Cotação</div><div class="mf-v" id="q-num"></div></div>
+        <div class="mf"><div class="mf-l">Cliente</div><div class="mf-v" id="q-cli"></div></div>
+        <div class="mf"><div class="mf-l">Condição de Pagamento</div><div class="mf-v" id="q-pay"></div></div>
+        <div class="mf"><div class="mf-l">Prazo de Entrega</div><div class="mf-v" id="q-del"></div></div>
+        <div class="mf"><div class="mf-l">Loja de faturamento</div><div class="mf-v" id="q-loja-txt"></div></div>
+      </div>
+      <table class="tbl" style="margin-bottom:14px">
+        <thead><tr><th>Produto</th><th>Código</th><th>Qtd</th><th>Un</th><th>Pr. Unit.</th><th>Total</th></tr></thead>
+        <tbody id="q-tbody"></tbody>
+      </table>
+      <div style="background:var(--grn-xl);border:1px solid rgba(30,107,52,.18);border-radius:var(--rxl);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div><div style="font-size:14px;font-weight:700">Total da Cotação</div><div style="font-size:11.5px;color:var(--slate);margin-top:3px" id="q-savings"></div></div>
+        <div style="font-family:var(--font-h);font-size:26px;font-weight:700;color:var(--grn-d)" id="q-total"></div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--brd);border-radius:var(--rl);padding:11px 14px;font-size:12.5px;color:var(--slate)" id="q-obs"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-s btn-sm" onclick="window.print()">Imprimir</button>
+      <button class="btn btn-s btn-sm" onclick="waShare()">Enviar por WhatsApp</button>
+      <button class="btn btn-d btn-sm" onclick="closeM('modal-quote')">Fechar</button>
+      <button class="btn btn-p btn-sm" onclick="confirmOrder()">Confirmar Pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Seletor de cliente -->
+<div class="modal-ov" id="modal-selcl">
+  <div class="modal-box sm">
+    <div class="modal-hdr"><div class="modal-title">Selecionar Cliente</div><button class="modal-close" onclick="closeM('modal-selcl')">&#x2715;</button></div>
+    <div class="modal-body">
+      <input class="fi" id="selcl-q" placeholder="Buscar por nome ou CNPJ..." oninput="renderSelCl(this.value)" style="margin-bottom:10px">
+      <div id="selcl-list" style="max-height:340px;overflow-y:auto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Detalhe pedido -->
+<div class="modal-ov" id="modal-ord">
+  <div class="modal-box">
+    <div class="modal-hdr"><div><div class="modal-title" id="ord-ttl">Pedido</div><div class="modal-sub" id="ord-sub"></div></div><button class="modal-close" onclick="closeM('modal-ord')">&#x2715;</button></div>
+    <div class="modal-body" id="ord-body"></div>
+    <div class="modal-footer" id="ord-foot"></div>
+  </div>
+</div>
+
+<!-- Detalhe cliente -->
+<div class="modal-ov" id="modal-cl">
+  <div class="modal-box">
+    <div class="modal-hdr"><div><div class="modal-title" id="cl-ttl">Cliente</div><div class="modal-sub" id="cl-sub"></div></div><button class="modal-close" onclick="closeM('modal-cl')">&#x2715;</button></div>
+    <div class="modal-body" id="cl-body"></div>
+    <div class="modal-footer" id="cl-foot"></div>
+  </div>
+</div>
+
+<!-- Novo cliente -->
+<div class="modal-ov" id="modal-newcl">
+  <div class="modal-box sm">
+    <div class="modal-hdr"><div class="modal-title">Cadastrar Novo Cliente</div><button class="modal-close" onclick="closeM('modal-newcl')">&#x2715;</button></div>
+    <div class="modal-body" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="grid-column:1/-1"><div class="flbl">Razão Social / Nome *</div><input class="fi" id="nc-nm" placeholder="Ex: Supermercado Silva Ltda."></div>
+      <div><div class="flbl">CNPJ / CPF</div><input class="fi" id="nc-doc" placeholder="00.000.000/0001-00"></div>
+      <div><div class="flbl">Segmento</div><select class="fi" id="nc-seg"><option>Supermercado</option><option>Mercearia</option><option>Padaria</option><option>Atacado</option><option>Restaurante</option><option>Distribuidora</option><option>Bar / Lanchonete</option></select></div>
+      <div><div class="flbl">Telefone</div><input class="fi" id="nc-tel" placeholder="(31) 9 0000-0000"></div>
+      <div><div class="flbl">Curva ABC</div><select class="fi" id="nc-crv"><option value="A">Curva A — Alto Valor</option><option value="B">Curva B — Médio Valor</option><option value="C">Curva C — Baixo Valor</option></select></div>
+      <div><div class="flbl">Limite de Crédito (R$)</div><input class="fi" id="nc-cred" type="number" placeholder="5000"></div>
+      <div style="grid-column:1/-1"><div class="flbl">Endereço</div><input class="fi" id="nc-addr" placeholder="Rua, número, bairro, cidade"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-s btn-sm" onclick="closeM('modal-newcl')">Cancelar</button><button class="btn btn-p btn-sm" onclick="saveNewCl()">Cadastrar Cliente</button></div>
+  </div>
+</div>

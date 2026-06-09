@@ -1,0 +1,177 @@
+<!-- PAGE: PEDIDOS -->
+<section id="pg-pedidos" class="pg">
+  <div class="pgh">
+    <div class="pgh-l"><div class="pgh-eyebrow">Gestão Comercial</div><h1 class="pgh-title">Pedidos</h1><p class="pgh-sub" id="ped-sub">Carregando...</p></div>
+    <div class="pgh-r">
+      <select class="fi" style="width:auto" onchange="filterOrders(this.value)">
+        <option value="">Todos os status</option>
+        <option value="pen">Pendente</option><option value="con">Confirmado</option>
+        <option value="pro">Em preparo</option><option value="del">Faturado</option>
+        <option value="can">Cancelado</option>
+      </select>
+      <button class="btn btn-p btn-sm" onclick="startOrder()">Novo Pedido</button>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="ptab('novo',this)">Criar Pedido</button>
+    <button class="tab-btn" onclick="ptab('lista',this)">Todos os Pedidos</button>
+    <button class="tab-btn" onclick="ptab('ia',this)">IA — Importar Cotação</button>
+  </div>
+
+  <div id="tab-novo">
+    <div class="ob-grid">
+      <div class="ob-left">
+        <div class="card">
+          <div class="card-hdr"><span class="card-title"><span class="card-ic ci-g"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3.5" stroke="var(--grn)" stroke-width="1.6"/><path d="M3 18c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="var(--grn)" stroke-width="1.6" stroke-linecap="round"/></svg></span>Cliente</span><button class="card-lnk" onclick="openSelCl()">Trocar</button></div>
+          <div style="padding:13px 16px" id="ob-client"></div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><span class="card-title"><span class="card-ic ci-g"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h8" stroke="var(--grn)" stroke-width="1.6" stroke-linecap="round"/></svg></span>Produtos do Pedido</span><span style="font-size:12px;color:var(--muted)" id="ob-cnt">0 itens</span></div>
+          <div style="padding:10px 14px;border-bottom:1px solid var(--brd)">
+            <div class="pd-wrap">
+              <input class="fi" id="pd-input" placeholder="Buscar produto por nome ou código..." oninput="searchProd(this.value)" onblur="setTimeout(()=>document.getElementById('pd-dd').classList.remove('open'),200)">
+              <div class="pd-dd" id="pd-dd"></div>
+            </div>
+          </div>
+          <div id="ob-items-area">
+            <div class="empty" id="ob-empty">
+              <div class="empty-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" opacity=".3"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="var(--slate)" stroke-width="1.5"/><line x1="3" y1="6" x2="21" y2="6" stroke="var(--slate)" stroke-width="1.5"/><path d="M16 10a4 4 0 01-8 0" stroke="var(--slate)" stroke-width="1.5"/></svg></div>
+              <div class="empty-tx">Nenhum produto adicionado</div>
+              <div class="empty-sb">Busque acima ou aceite uma sugestão da IA</div>
+            </div>
+            <div id="ob-list" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ob-right">
+        <div class="card" style="border:1.5px solid var(--red);box-shadow:0 6px 18px -8px rgba(200,16,46,.25)" id="ob-loja-card">
+          <div class="card-hdr"><span class="card-title"><span class="card-ic" style="background:#fee2e2"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M3 9l2-6h14l2 6M3 9v11a1 1 0 001 1h16a1 1 0 001-1V9M3 9h18" stroke="var(--red)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Loja <span style="color:var(--red)">*</span></span></div>
+          <div style="padding:13px 16px">
+            <select class="fi" id="ob-loja" onchange="setLoja(this.value)">
+              <option value="">— Selecione a loja —</option>
+            </select>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-hdr"><span class="ai-chip">IA</span><span class="ai-ttl">Recomendações para este cliente</span><div class="ai-dot"></div></div>
+          <div id="ai-recs"><div style="padding:14px;text-align:center;color:var(--muted);font-size:12px"><div class="spinner" style="margin:0 auto 8px"></div>Analisando histórico...</div></div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><span class="card-title"><span class="card-ic ci-b"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="12" rx="2" stroke="var(--blu)" stroke-width="1.6"/><path d="M2 9h16M6 13h2" stroke="var(--blu)" stroke-width="1.6" stroke-linecap="round"/></svg></span>Pagamento</span></div>
+          <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+            <div><div class="flbl">Forma de Pagamento</div>
+              <select class="fi" id="pay-form">
+                <option value="dinheiro">Dinheiro</option>
+                <option value="digital">Carteira Digital</option>
+                <option value="credito">Cartão de Crédito</option>
+              </select>
+            </div>
+            <div><div class="flbl">Prazo</div>
+              <select class="fi" id="pay-cond">
+                <option value="av">À vista</option>
+                <option value="7d">7 dias</option>
+                <option value="14d">14 dias</option>
+                <option value="21d">21 dias</option>
+              </select>
+            </div>
+            <div><div class="flbl">Observações</div>
+              <textarea class="fi" id="ob-obs" placeholder="Informações adicionais para faturamento..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><span class="card-title"><span class="card-ic ci-g"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="12" rx="1.5" stroke="var(--grn)" stroke-width="1.6"/><path d="M2 9h16" stroke="var(--grn)" stroke-width="1.6"/></svg></span>Resumo</span></div>
+          <div style="padding:14px 16px">
+            <div class="sum-row"><span>Subtotal</span><span id="s-sub">R$ 0,00</span></div>
+            <div class="sum-row"><span>Frete estimado</span><span style="color:var(--muted)">A calcular</span></div>
+            <div class="sum-total"><span>Total</span><span id="s-tot">R$ 0,00</span></div>
+          </div>
+        </div>
+        <button class="btn btn-p" style="width:100%;justify-content:center;padding:12px;font-size:14px" id="btn-quote" onclick="openQuote()" disabled>Gerar Cotação</button>
+      </div>
+    </div>
+  </div>
+  <div id="tab-lista" style="display:none">
+    <div class="card"><table class="tbl"><thead><tr><th>N°</th><th>Cliente</th><th>Itens</th><th>Valor</th><th>Condição</th><th>Loja</th><th>Status</th><th>Data</th><th>Ações</th></tr></thead>
+    <tbody id="ord-tbody"></tbody></table></div>
+  </div>
+
+  <!-- IA — IMPORTAR COTAÇÃO -->
+  <div id="tab-ia" style="display:none">
+    <div style="display:grid;grid-template-columns:1fr 420px;gap:16px;align-items:start">
+
+      <!-- Coluna esquerda: upload + input -->
+      <div style="display:flex;flex-direction:column;gap:14px">
+
+        <!-- Cliente + Loja (obrigatórios antes do envio) -->
+        <div class="card" style="overflow:visible">
+          <div class="card-hdr"><span class="card-title"><span class="card-ic ci-b"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3.2" stroke="var(--blu)" stroke-width="1.6"/><path d="M3.5 17c0-3 2.9-5 6.5-5s6.5 2 6.5 5" stroke="var(--blu)" stroke-width="1.6" stroke-linecap="round"/></svg></span>Cliente e loja de faturamento</span><span style="font-size:11px;color:var(--muted);font-weight:500">* obrigatório antes do envio</span></div>
+          <div style="padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div>
+              <div class="flbl">Cliente *</div>
+              <div style="position:relative">
+                <input class="fi" id="ia-cli-search" placeholder="Buscar por nome ou CNPJ..."
+                  oninput="iaSearchCli(this.value,true)"
+                  onfocus="iaSearchCli(this.value,false)"
+                  onblur="setTimeout(()=>iaCloseDd('ia-cli-dd'),180)"
+                  autocomplete="off">
+                <div id="ia-cli-dd" class="pd-dd"></div>
+                <input type="hidden" id="ia-cli-sel">
+              </div>
+            </div>
+            <div>
+              <div class="flbl">Loja de faturamento *</div>
+              <div style="position:relative">
+                <input class="fi" id="ia-loja-search" placeholder="Buscar por nº ou nome da loja..."
+                  oninput="iaSearchLoja(this.value,true)"
+                  onfocus="iaSearchLoja(this.value,false)"
+                  onblur="setTimeout(()=>iaCloseDd('ia-loja-dd'),180)"
+                  autocomplete="off">
+                <div id="ia-loja-dd" class="pd-dd"></div>
+                <input type="hidden" id="ia-loja-sel">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Texto da cotação -->
+        <div class="card">
+          <div class="card-hdr"><span class="card-title"><span class="card-ic ci-g"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M10 13V4M6 7l4-4 4 4" stroke="var(--grn)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14v2a1 1 0 001 1h12a1 1 0 001-1v-2" stroke="var(--grn)" stroke-width="1.6" stroke-linecap="round"/></svg></span>Cole o texto da cotação</span></div>
+          <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+            <textarea id="ia-text-input" class="fi" style="min-height:140px;resize:vertical;font-size:12.5px" placeholder="Cole aqui o conteúdo da cotação — ex.: 10x Arroz 5kg, 5x Óleo Soya, 2x Café Pilão..."></textarea>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-p" onclick="iaStartImport()" id="ia-start-btn" disabled title="Selecione cliente e loja para habilitar">
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2z" stroke="white" stroke-width="1.5"/><path d="M7 10h6M10 7l3 3-3 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Analisar e gerar pedido
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna direita: chat IA -->
+      <div class="card" style="display:flex;flex-direction:column;overflow:hidden" id="ia-import-panel">
+        <div class="card-hdr"><span class="card-title"><span class="ai-chip" style="margin-right:4px">IA</span>Assistente de importação</span><div class="ai-pulse"></div></div>
+        <div id="ia-chat-msgs" style="flex:1;min-height:320px;max-height:420px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px">
+          <div class="ia-bot-msg">
+            <div class="ia-bot-bbl">Olá! Envie a cotação do cliente — pode ser um arquivo PDF, Excel, foto ou texto. Vou analisar e fazer apenas as perguntas necessárias para montar o pedido.</div>
+          </div>
+        </div>
+        <div id="ia-chat-input-row" style="border-top:1px solid var(--brd);padding:10px 12px;display:flex;gap:7px;display:none">
+          <input class="fi" id="ia-chat-inp" style="flex:1;font-size:13px" placeholder="Responda aqui..." onkeydown="if(event.key==='Enter')iaChatReply()">
+          <button class="btn btn-p btn-sm" onclick="iaChatReply()">OK</button>
+        </div>
+        <!-- Botão de opções rápidas (pergunta atual) -->
+        <div id="ia-quick-opts" style="padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--brd);display:none"></div>
+        <!-- Botão importar pedido -->
+        <div id="ia-confirm-row" style="padding:12px 14px;border-top:1px solid var(--brd);display:none">
+          <button class="btn btn-p" style="width:100%;justify-content:center" onclick="iaConfirmImport()">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><polyline points="4,10 8,14 16,6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Confirmar e abrir pedido
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

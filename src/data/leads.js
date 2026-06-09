@@ -1,0 +1,138 @@
+// ════ LEADS (OPORTUNIDADES) ════
+//
+// Leads vindos de duas origens:
+//   landing → formulário preenchido na landing page
+//   cnae    → prospecção por CNAE/região próxima a uma loja Mart Minas
+//
+// Status:
+//   novo       → ainda não abordado
+//   contato    → vendedor já iniciou conversa
+//   concluido  → atendido (virou cliente ou encerrado)
+//   descartado → sem fit (vendedor marcou como descartado)
+
+const LEADS = [
+  {
+    id:1, nmFantasia:'Empório Santa Luzia',
+    razaoSocial:'Empório Santa Luzia Comércio de Alimentos Ltda',
+    cnpj:'42.815.930/0001-47', telefone:'(31) 98432-1190',
+    logradouro:'Rua Dom Pedro II', numero:'1438', bairro:'Santa Luzia',
+    cidade:'Belo Horizonte', uf:'MG',
+    cnae:'47.11-3-02 — Comércio varejista de mercadorias em geral (minimercados)',
+    origem:'landing', lojaProx:'105', distKm:1.8,
+    status:'novo', obs:'', dtCriado:'2026-04-15', dtConcluido:null, resultado:'',
+  },
+  {
+    id:2, nmFantasia:'Padaria Pão Dourado',
+    razaoSocial:'Panificadora Pão Dourado Ltda EPP',
+    cnpj:'18.394.762/0001-88', telefone:'(31) 99112-4456',
+    logradouro:'Av. Cristiano Machado', numero:'2870', bairro:'Cidade Nova',
+    cidade:'Belo Horizonte', uf:'MG',
+    cnae:'10.91-1-02 — Fabricação de produtos de padaria e confeitaria',
+    origem:'cnae', lojaProx:'102', distKm:0.9,
+    status:'novo', obs:'', dtCriado:'2026-04-16', dtConcluido:null, resultado:'',
+  },
+  {
+    id:3, nmFantasia:'Mercearia do Zé Novo',
+    razaoSocial:'José Rodrigues Comércio ME',
+    cnpj:'33.128.504/0001-21', telefone:'(31) 98876-5533',
+    logradouro:'Rua das Palmeiras', numero:'482', bairro:'São Pedro',
+    cidade:'Contagem', uf:'MG',
+    cnae:'47.12-1-00 — Comércio varejista de mercadorias em geral',
+    origem:'landing', lojaProx:'108', distKm:3.2,
+    status:'contato', obs:'Ligou pedindo tabela — enviei por e-mail 17/04. Aguarda retorno.',
+    dtCriado:'2026-04-12', dtConcluido:null, resultado:'',
+  },
+  {
+    id:4, nmFantasia:'Restaurante Sabor Caseiro',
+    razaoSocial:'Sabor Caseiro Alimentos Ltda',
+    cnpj:'29.447.118/0001-09', telefone:'(31) 98221-7765',
+    logradouro:'Rua Tupinambás', numero:'655', bairro:'Centro',
+    cidade:'Belo Horizonte', uf:'MG',
+    cnae:'56.11-2-01 — Restaurantes e similares',
+    origem:'cnae', lojaProx:'101', distKm:0.4,
+    status:'novo', obs:'', dtCriado:'2026-04-17', dtConcluido:null, resultado:'',
+  },
+  {
+    id:5, nmFantasia:'Bar do Tião',
+    razaoSocial:'Sebastião Lopes Bar e Conveniência ME',
+    cnpj:'51.783.209/0001-66', telefone:'(31) 99345-2218',
+    logradouro:'Rua do Ouro', numero:'218', bairro:'Serra',
+    cidade:'Belo Horizonte', uf:'MG',
+    cnae:'56.11-2-03 — Lanchonetes, casas de chá e similares',
+    origem:'cnae', lojaProx:'103', distKm:1.5,
+    status:'novo', obs:'', dtCriado:'2026-04-14', dtConcluido:null, resultado:'',
+  },
+  {
+    id:6, nmFantasia:'Supermercado Bom Dia',
+    razaoSocial:'Bom Dia Supermercados Eireli',
+    cnpj:'27.559.831/0001-15', telefone:'(31) 98567-4412',
+    logradouro:'Av. Amazonas', numero:'4512', bairro:'Gameleira',
+    cidade:'Belo Horizonte', uf:'MG',
+    cnae:'47.11-3-01 — Supermercados',
+    origem:'landing', lojaProx:'107', distKm:2.1,
+    status:'concluido', obs:'Fechou cadastro — convertido em cliente.',
+    dtCriado:'2026-04-05', dtConcluido:'2026-04-13', resultado:'Virou cliente',
+  },
+  {
+    id:7, nmFantasia:'Lanchonete Esquina Feliz',
+    razaoSocial:'Esquina Feliz Lanches Ltda',
+    cnpj:'48.912.377/0001-54', telefone:'(31) 98778-2291',
+    logradouro:'Rua Paraíba', numero:'996', bairro:'Funcionários',
+    cidade:'Belo Horizonte', uf:'MG',
+    cnae:'56.11-2-03 — Lanchonetes, casas de chá e similares',
+    origem:'landing', lojaProx:'101', distKm:0.6,
+    status:'novo', obs:'', dtCriado:'2026-04-18', dtConcluido:null, resultado:'',
+  },
+  {
+    id:8, nmFantasia:'Padaria Grão Dourado',
+    razaoSocial:'Grão Dourado Panificadora Ltda',
+    cnpj:'35.627.492/0001-83', telefone:'(31) 99456-7712',
+    logradouro:'Rua dos Caetés', numero:'1220', bairro:'Centro',
+    cidade:'Belo Horizonte', uf:'MG',
+    cnae:'10.91-1-02 — Fabricação de produtos de padaria e confeitaria',
+    origem:'cnae', lojaProx:'101', distKm:0.3,
+    status:'novo', obs:'', dtCriado:'2026-04-16', dtConcluido:null, resultado:'',
+  },
+  {
+    id:9, nmFantasia:'Minimercado Vila Boa',
+    razaoSocial:'Vila Boa Comércio de Gêneros Alimentícios ME',
+    cnpj:'22.884.156/0001-32', telefone:'(31) 98998-4414',
+    logradouro:'Rua das Acácias', numero:'74', bairro:'Vila Boa',
+    cidade:'Betim', uf:'MG',
+    cnae:'47.12-1-00 — Comércio varejista de mercadorias em geral',
+    origem:'cnae', lojaProx:'109', distKm:1.7,
+    status:'contato', obs:'Dona pediu visita presencial na quinta — marcar com antecedência.',
+    dtCriado:'2026-04-10', dtConcluido:null, resultado:'',
+  },
+  {
+    id:10, nmFantasia:'Rotisseria Sabor Mineiro',
+    razaoSocial:'Sabor Mineiro Alimentos Prontos Ltda',
+    cnpj:'39.112.087/0001-45', telefone:'(31) 98112-8832',
+    logradouro:'Rua Grão Mogol', numero:'331', bairro:'Sion',
+    cidade:'Belo Horizonte', uf:'MG',
+    cnae:'56.20-1-04 — Fornecimento de alimentos preparados',
+    origem:'landing', lojaProx:'104', distKm:2.4,
+    status:'novo', obs:'', dtCriado:'2026-04-17', dtConcluido:null, resultado:'',
+  },
+  {
+    id:11, nmFantasia:'Mercado Fortaleza',
+    razaoSocial:'Fortaleza Comércio Atacadista ME',
+    cnpj:'17.459.823/0001-77', telefone:'(31) 99567-3321',
+    logradouro:'Av. Antônio Carlos', numero:'8190', bairro:'São Luiz',
+    cidade:'Belo Horizonte', uf:'MG',
+    cnae:'47.11-3-02 — Comércio varejista de mercadorias em geral (minimercados)',
+    origem:'cnae', lojaProx:'106', distKm:1.1,
+    status:'descartado', obs:'Já atendido por concorrente com contrato anual — sem fit no momento.',
+    dtCriado:'2026-04-08', dtConcluido:'2026-04-11', resultado:'Sem interesse',
+  },
+  {
+    id:12, nmFantasia:'Açaí da Esquina',
+    razaoSocial:'Esquina Açaí e Sorvetes Ltda',
+    cnpj:'44.238.915/0001-28', telefone:'(31) 98334-5521',
+    logradouro:'Rua Pernambuco', numero:'1105', bairro:'Savassi',
+    cidade:'Belo Horizonte', uf:'MG',
+    cnae:'56.11-2-03 — Lanchonetes, casas de chá e similares',
+    origem:'landing', lojaProx:'101', distKm:0.8,
+    status:'novo', obs:'', dtCriado:'2026-04-19', dtConcluido:null, resultado:'',
+  },
+];

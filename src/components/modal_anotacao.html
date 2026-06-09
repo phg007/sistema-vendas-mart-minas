@@ -1,0 +1,71 @@
+<!-- MODAL: Nova Anotação -->
+<div class="modal-ov" id="modal-anotacao">
+  <div class="modal-box sm">
+    <div class="modal-hdr">
+      <div>
+        <div class="modal-title">Nova Anotação</div>
+        <div class="modal-sub">Registre um compromisso ou lembrete na agenda</div>
+      </div>
+      <button class="modal-close" onclick="closeM('modal-anotacao')">&#x2715;</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:13px">
+
+      <!-- Horário + Tipo em linha -->
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:10px">
+        <div>
+          <div class="flbl">Horário</div>
+          <input class="fi" type="time" id="an-time" value="09:00">
+        </div>
+        <div>
+          <div class="flbl">Tipo</div>
+          <select class="fi" id="an-type">
+            <option value="Ligação">Ligação</option>
+            <option value="Reunião">Reunião</option>
+            <option value="Visita">Visita</option>
+            <option value="Follow-up">Follow-up</option>
+            <option value="Pedido mensal">Pedido mensal</option>
+            <option value="Cobrança">Cobrança</option>
+            <option value="Lembrete">Lembrete</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cliente (opcional) -->
+      <div>
+        <div class="flbl">Cliente <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px">— opcional</span></div>
+        <div style="position:relative">
+          <input class="fi" id="an-client" placeholder="Digite o nome do cliente ou deixe em branco..." oninput="filterAnClient(this.value)" autocomplete="off">
+          <div id="an-client-dd" style="display:none;position:absolute;top:calc(100%+4px);left:0;right:0;background:var(--white);border:1px solid var(--brd);border-radius:var(--rl);box-shadow:var(--sh3);z-index:400;overflow:hidden;max-height:180px;overflow-y:auto"></div>
+        </div>
+      </div>
+
+      <!-- Anotação -->
+      <div>
+        <div class="flbl">Anotação</div>
+        <textarea class="fi" id="an-note" style="min-height:80px;resize:vertical" placeholder="Descreva o compromisso, lembrete ou observação importante..."></textarea>
+      </div>
+
+      <!-- Prioridade -->
+      <div>
+        <div class="flbl">Prioridade</div>
+        <div style="display:flex;gap:8px">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:500">
+            <input type="radio" name="an-prio" value="normal" checked style="accent-color:var(--grn)"> Normal
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:500">
+            <input type="radio" name="an-prio" value="urgente" style="accent-color:var(--red)"> Urgente
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:500">
+            <input type="radio" name="an-prio" value="baixa" style="accent-color:var(--muted)"> Baixa
+          </label>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-s btn-sm" onclick="closeM('modal-anotacao')">Cancelar</button>
+      <button class="btn btn-p btn-sm" onclick="saveAnotacao()">Salvar Anotação</button>
+    </div>
+  </div>
+</div>

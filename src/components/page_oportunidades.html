@@ -1,0 +1,23 @@
+<!-- PAGE: OPORTUNIDADES (LEADS) -->
+<section id="pg-oportunidades" class="pg">
+  <div class="pgh">
+    <div class="pgh-l">
+      <div class="pgh-eyebrow" style="color:var(--blu)">Prospecção Comercial</div>
+      <h1 class="pgh-title">Oportunidades</h1>
+      <p class="pgh-sub" id="op-sub">Leads da landing page e prospecção por CNAE na região das lojas</p>
+    </div>
+    <div class="pgh-r">
+      <select class="fi" style="width:auto" onchange="filterLeads(this.value)" id="op-sel">
+        <option value="">Todos</option>
+        <option value="novo">Novos</option>
+        <option value="contato">Em contato</option>
+        <option value="concluido">Concluídos</option>
+        <option value="descartado">Descartados</option>
+        <option value="landing">Origem: Landing page</option>
+        <option value="cnae">Origem: CNAE / Região</option>
+      </select>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px" id="op-kpis"></div>
+  <div id="op-list"></div>
+</section>

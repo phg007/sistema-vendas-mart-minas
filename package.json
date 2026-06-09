@@ -1,0 +1,20 @@
+{
+  "name": "mart-minas-vendas",
+  "version": "1.0.0",
+  "description": "Portal de Força de Vendas — Mart Minas Atacado e Varejo",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "build": "node scripts/build.js",
+    "lint": "npx eslint src/js/**/*.js"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "serve": "^14.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Gustavo dos Anjos Mendes Costa",
+  "license": "UNLICENSED"
+}

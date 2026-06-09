@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Mart Minas —  Vendas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/main.css">
+</head>
+<body>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ═══════════════════════════════════════════════════════════
+    // DEV BOOTLOADER
+    // 1. Injeta shell (topbar + sidebar + <main id="app-main">)
+    // 2. Injeta páginas DENTRO de #app-main
+    // 3. Injeta modais como irmãos no body
+    // 4. Carrega scripts de src/data/ e src/js/ em ordem
+    // Em produção usa-se public/index.html (bundle único).
+    // ═══════════════════════════════════════════════════════════
+    (async () => {
+      const SHELL = ['shell'];
+      const PAGES = [
+        'page_dashboard', 'page_pedidos', 'page_clientes', 'page_inativos', 'page_cadastro_cliente',
+        'page_oportunidades',
+        'page_analise', 'page_ia',
+        'page_agenda', 'page_metas', 'page_metas_equipe', 'page_metas_supervisores', 'page_campanhas', 'page_perfil',
+      ];
+      const MODALS = ['modals', 'modal_anotacao'];
+      const DATA = [
+        'constants', 'products', 'clients', 'orders', 'receivables',
+        'agenda', 'profile', 'team', 'notifications', 'ui_state',
+        'leads',
+        'api',
+      ];
+      const JS = [
+        'utils', 'navigation', 'dashboard',
+        'pedidos', 'ia_import', 'clientes', 'inativos', 'cadastro_cliente',
+        'oportunidades',
+        'analise', 'ia_chat',
+        'agenda', 'metas', 'perfil',
+      ];
+
+      const fetchHTML = async name => {
+        const res = await fetch(`src/components/${name}.html`);
+        if (!res.ok) throw new Error(`${name}.html ${res.status}`);
+        return res.text();
+      };
+      const injectInto = (target, html, mode = 'append') => {
+        const wrap = document.createElement('div');
+        wrap.innerHTML = html;
+        if (mode === 'before') {
+          while (wrap.firstChild) target.parentNode.insertBefore(wrap.firstChild, target);
+        } else {
+          while (wrap.firstChild) target.appendChild(wrap.firstChild);
+        }
+      };
+      const loadScript = src => new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src; s.onload = resolve;
+        s.onerror = () => reject(new Error('Falha ao carregar ' + src));
+        document.body.appendChild(s);
+      });
+
+      try {
+        const toast = document.getElementById('toast');
+
+        // Shell: insere antes do toast
+        for (const name of SHELL) injectInto(toast, await fetchHTML(name), 'before');
+
+        // Páginas: dentro de #app-main
+        const main = document.getElementById('app-main');
+        for (const name of PAGES) injectInto(main, await fetchHTML(name));
+
+        // Modais: antes do toast (irmãos no body)
+        for (const name of MODALS) injectInto(toast, await fetchHTML(name), 'before');
+
+        // Dados → UI
+        for (const name of DATA) await loadScript(`src/data/${name}.js`);
+        for (const name of JS)   await loadScript(`src/js/${name}.js`);
+
+        // Render inicial (somente depois de todo JS carregado)
+        if (typeof bootApp === 'function') bootApp();
+      } catch (err) {
+        document.body.innerHTML =
+          `<pre style="padding:24px;color:#c8102e;font:13px monospace">` +
+          `Erro ao carregar:\n${err.message}\n\n` +
+          `Alternativa: npm run build && npx serve public -l 3001</pre>`;
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>

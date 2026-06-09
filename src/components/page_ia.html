@@ -1,0 +1,29 @@
+<!-- PAGE: IA -->
+<section id="pg-ia" class="pg">
+  <div class="pgh">
+    <div class="pgh-l"><div class="pgh-eyebrow">Inteligência Artificial</div><h1 class="pgh-title">Assistente IA</h1><p class="pgh-sub">Análise preditiva em linguagem natural</p></div>
+  </div>
+  <div class="chat-grid">
+    <div class="card chat-panel">
+      <div class="card-hdr"><span class="card-title"><span class="ai-chip" style="margin-right:2px">IA</span>Chat com o Assistente Mart Minas</span><div class="ai-dot"></div></div>
+      <div class="chat-msgs" id="chat-msgs"></div>
+      <div class="chat-footer">
+        <div class="chat-quick" id="chat-quick">
+          <span class="qchip" onclick="useQ(this)">Clientes em risco de churn</span>
+          <span class="qchip" onclick="useQ(this)">Como está minha meta?</span>
+          <span class="qchip" onclick="useQ(this)">Análise da minha carteira</span>
+          <span class="qchip" onclick="useQ(this)">Sugestão de combo promocional</span>
+          <span class="qchip" onclick="useQ(this)">Quais inativos contatar hoje?</span>
+        </div>
+        <div class="chat-inp-row">
+          <input class="fi" id="chat-inp" style="flex:1" placeholder="Pergunte qualquer coisa sobre sua carteira, metas ou clientes..." onkeydown="if(event.key==='Enter')sendMsg()">
+          <button class="btn btn-p btn-sm" onclick="sendMsg()">Enviar</button>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;overflow-y:auto">
+      <div class="card"><div class="card-hdr"><span class="card-title">Resumo da Carteira</span></div><div style="padding:14px 16px" id="ia-stats"></div></div>
+      <div class="ai-card"><div class="ai-hdr"><span class="ai-chip">IA</span><span class="ai-ttl">Prioridades de hoje</span></div><div id="ia-prior"></div></div>
+    </div>
+  </div>
+</section>

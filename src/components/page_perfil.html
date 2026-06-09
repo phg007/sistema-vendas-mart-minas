@@ -1,0 +1,44 @@
+<!-- PAGE: PERFIL -->
+<section id="pg-perfil" class="pg">
+  <div class="pgh">
+    <div class="pgh-l"><div class="pgh-eyebrow">Configurações</div><h1 class="pgh-title">Meu Perfil</h1><p class="pgh-sub">Dados pessoais e configurações da conta</p></div>
+    <div class="pgh-r"><button class="btn btn-p btn-sm" onclick="savePerfil()">Salvar Alterações</button></div>
+  </div>
+  <div style="display:grid;grid-template-columns:280px 1fr;gap:16px">
+    <div class="card">
+      <div style="padding:24px 18px;text-align:center">
+        <div style="width:76px;height:76px;background:linear-gradient(135deg,var(--grn),var(--grn-d));border-radius:20px;display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:28px;font-weight:800;color:white;margin:0 auto 14px" id="pf-av">G</div>
+        <div style="font-family:var(--font-h);font-size:16px;font-weight:700;margin-bottom:4px" id="pf-nm-display">Gustavo Costa</div>
+        <div style="font-size:12px;color:var(--slate);margin-bottom:16px">Vendedor Externo — BH</div>
+        <span class="bdg b-del">Ativo</span>
+        <div style="margin-top:18px;padding-top:18px;border-top:1px solid var(--brd)">
+          <div class="sum-row"><span>Código</span><span style="font-weight:700">#VND-042</span></div>
+          <div class="sum-row"><span>Desde</span><span style="font-weight:700">Nov / 2024</span></div>
+          <div class="sum-row" style="border:none"><span>Região</span><span style="font-weight:700">BH / Grande BH</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><span class="card-title">Dados Pessoais e Configurações</span></div>
+      <div style="padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div><div class="flbl">Nome Completo</div><input class="fi" id="pf-name" value="Gustavo dos Anjos Mendes Costa"></div>
+        <div><div class="flbl">E-mail</div><input class="fi" id="pf-email" value="gustavocostadata@gmail.com"></div>
+        <div><div class="flbl">Telefone</div><input class="fi" id="pf-tel" value="(31) 9 9199-8442"></div>
+        <div><div class="flbl">Meta Mensal (R$)</div><input class="fi" id="pf-meta" type="number" value="785000"></div>
+        <div><div class="flbl">Comissão Base (%)</div><input class="fi" id="pf-comm" type="number" step="0.1" value="2.5"></div>
+        <div><div class="flbl">Região de Atuação</div><input class="fi" id="pf-region" value="BH / Grande BH"></div>
+        <div><div class="flbl">Perfil de Acesso</div>
+          <select class="fi" id="pf-role">
+            <option value="vendedor">Vendedor</option>
+            <option value="supervisor">Supervisor</option>
+            <option value="gerente">Gerente</option>
+          </select>
+          <div id="pf-role-hint" style="font-size:11px;color:var(--muted);margin-top:4px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>

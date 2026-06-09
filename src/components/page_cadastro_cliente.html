@@ -1,0 +1,108 @@
+<!-- PAGE: CADASTRO DE CLIENTES -->
+<section id="pg-cadastro-cliente" class="pg">
+  <div class="pgh">
+    <div class="pgh-l">
+      <div class="pgh-eyebrow">Vendas</div>
+      <h1 class="pgh-title">Cadastro de Clientes</h1>
+      <p class="pgh-sub">Dados fiscais, endereço e condições comerciais do novo cliente</p>
+    </div>
+    <div class="pgh-r">
+      <button class="btn btn-s btn-sm" onclick="limparCadCli()">Limpar</button>
+      <button class="btn btn-p btn-sm" onclick="salvarCadCli()">Cadastrar Cliente</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+
+    <!-- ── Dados Fiscais ── -->
+    <div class="card">
+      <div class="card-hdr"><span class="card-title">Dados Fiscais</span></div>
+      <div style="padding:18px;display:grid;gap:14px">
+        <div>
+          <div class="flbl">Razão Social *</div>
+          <input class="fi" id="cc-nm" placeholder="Ex: Supermercado Silva Ltda.">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div><div class="flbl">CNPJ *</div><input class="fi" id="cc-doc" placeholder="00.000.000/0001-00"></div>
+          <div><div class="flbl">Inscrição Estadual</div><input class="fi" id="cc-ie" placeholder="000.000.000.000"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <div class="flbl">Atividade</div>
+            <select class="fi" id="cc-ativ">
+              <option value="Supermercado">Supermercado</option>
+              <option value="Mercearia">Mercearia</option>
+              <option value="Padaria">Padaria</option>
+              <option value="Atacado">Atacado</option>
+              <option value="Distribuição">Distribuição</option>
+              <option value="Restaurante">Restaurante</option>
+              <option value="Bar / Lanchonete">Bar / Lanchonete</option>
+              <option value="Varejo Premium">Varejo Premium</option>
+              <option value="Minimercado">Minimercado</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div>
+            <div class="flbl">Segmento</div>
+            <select class="fi" id="cc-segm">
+              <option value="Televendas">Televendas</option>
+              <option value="Entrega">Entrega</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="flbl">Formas de Pagamento</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;padding:4px 2px">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+              <input type="checkbox" id="cc-pay-carteira" checked style="width:16px;height:16px;accent-color:var(--grn);cursor:pointer">
+              Carteira Digital
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+              <input type="checkbox" id="cc-pay-credito" checked style="width:16px;height:16px;accent-color:var(--grn);cursor:pointer">
+              Cartão de Crédito
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+              <input type="checkbox" id="cc-pay-debito" checked style="width:16px;height:16px;accent-color:var(--grn);cursor:pointer">
+              Cartão de Débito
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:not-allowed;opacity:.55" title="Liberação exclusiva do Financeiro">
+              <input type="checkbox" id="cc-pay-boleto" disabled style="width:16px;height:16px;accent-color:var(--grn);cursor:not-allowed">
+              Boleto <span style="font-size:10px;color:var(--muted);font-style:italic">(liberado pelo Financeiro)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Endereço ── -->
+    <div class="card">
+      <div class="card-hdr"><span class="card-title">Endereço</span></div>
+      <div style="padding:18px;display:grid;gap:14px">
+        <div style="display:grid;grid-template-columns:110px 1fr;gap:12px">
+          <div>
+            <div class="flbl">UF</div>
+            <select class="fi" id="cc-uf">
+              <option value="MG" selected>MG</option>
+              <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+              <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+              <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+              <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+              <option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option>
+              <option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option>
+              <option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option>
+              <option value="RR">RR</option><option value="SC">SC</option><option value="SP">SP</option>
+              <option value="SE">SE</option><option value="TO">TO</option>
+            </select>
+          </div>
+          <div><div class="flbl">Cidade</div><input class="fi" id="cc-cid" placeholder="Belo Horizonte"></div>
+        </div>
+        <div><div class="flbl">Bairro</div><input class="fi" id="cc-bai" placeholder="Centro"></div>
+        <div style="display:grid;grid-template-columns:1fr 120px;gap:12px">
+          <div><div class="flbl">Logradouro</div><input class="fi" id="cc-log" placeholder="Av. Afonso Pena"></div>
+          <div><div class="flbl">Número</div><input class="fi" id="cc-num" placeholder="1234"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,33 @@
+<!-- PAGE: DASHBOARD -->
+<section id="pg-dashboard" class="pg on">
+  <div class="pgh">
+    <div class="pgh-l"><div class="pgh-eyebrow">Portal do Vendedor</div><h1 class="pgh-title" id="d-greeting">Bom dia</h1><p class="pgh-sub" id="d-sub">Resumo do dia comercial</p></div>
+    <div class="pgh-r">
+      <button class="btn btn-s btn-sm" onclick="go('inativos')">Clientes Inativos</button>
+      <button class="btn btn-p btn-sm" onclick="startOrder()">Novo Pedido</button>
+    </div>
+  </div>
+  <div class="kpis" id="d-kpis"></div>
+  <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:16px">
+    <div class="card">
+      <div class="card-hdr"><span class="card-title"><span class="card-ic ci-g"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M4 14l3-4 3 2 3-5 3 3" stroke="var(--grn)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Faturamento — últimos 7 meses</span><button class="card-lnk" onclick="go('analise')">Ver análise</button></div>
+      <div style="padding:16px 18px"><div class="bar-chart" id="d-chart"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><span class="card-title"><span class="card-ic ci-a"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.09 6.26H18l-5 3.64 1.91 6.1L10 14.27l-4.91 3.73L7 11.9 2 8.26h5.91L10 2z" fill="var(--amb)"/></svg></span>Top Produtos</span></div>
+      <div style="padding:10px 14px" id="d-top-prods"></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:16px">
+    <div class="card">
+      <div class="card-hdr"><span class="card-title"><span class="card-ic ci-g"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M6 2h8l2 3v12a1 1 0 01-1 1H5a1 1 0 01-1-1V5l2-3z" stroke="var(--grn)" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Pedidos Recentes</span><button class="card-lnk" onclick="go('pedidos')">Ver todos</button></div>
+      <table class="tbl"><thead><tr><th>N°</th><th>Cliente</th><th>Valor</th><th>Condição</th><th>Status</th><th>Data</th><th></th></tr></thead>
+      <tbody id="d-orders"></tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><span class="card-title"><span class="card-ic ci-r"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="var(--red)" stroke-width="1.6"/><path d="M7 10h6" stroke="var(--red)" stroke-width="1.6" stroke-linecap="round"/></svg></span>Inativos Prioritários</span><button class="card-lnk" onclick="go('inativos')">Ver todos</button></div>
+      <div id="d-inativos"></div>
+      <div style="padding:12px 16px;border-top:1px solid var(--brd)"><button class="btn btn-rl btn-sm" style="width:100%;justify-content:center" onclick="go('inativos')">Acessar Clientes Inativos</button></div>
+    </div>
+  </div>
+</section>
