@@ -129,46 +129,6 @@ npm run build
 
 ## Próximos passos — Integração com banco de dados
 
-### Opção 1 — Supabase (recomendado para início rápido)
-
-```bash
-npm install @supabase/supabase-js
-```
-
-Em `src/js/data.js`, substituir os arrays estáticos por chamadas à API:
-
-```js
-import { createClient } from '@supabase/supabase-js'
-
-const supabase = createClient(
-  'https://SEU_PROJETO.supabase.co',
-  'SUA_CHAVE_PUBLICA'
-)
-
-// Exemplo: carregar clientes
-export async function loadClients() {
-  const { data, error } = await supabase
-    .from('clientes')
-    .select('*')
-    .order('nome')
-  if (error) throw error
-  return data
-}
-```
-
-### Opção 2 — API própria (Node.js + PostgreSQL)
-
-Criar uma API REST em `api/` com Express:
-
-```
-api/
-├── server.js
-├── routes/
-│   ├── clientes.js
-│   ├── pedidos.js
-│   └── produtos.js
-└── db.js   ← Conexão com PostgreSQL via `pg` ou Prisma
-```
 
 ### Tabelas sugeridas no banco
 
@@ -234,17 +194,6 @@ CREATE TABLE agenda (
 
 ---
 
-## Variáveis de ambiente
-
-Criar `.env` na raiz (nunca commitar):
-
-```env
-SUPABASE_URL=https://xxxx.supabase.co
-SUPABASE_ANON_KEY=sua_chave_aqui
-ANTHROPIC_API_KEY=sua_chave_claude
-VITE_APP_ENV=development
-```
-
 ---
 
 ## Integração com Claude Code
@@ -253,14 +202,4 @@ Este projeto está pronto para ser aberto com o Claude Code:
 
 ```bash
 claude
-```
-
-Sugestões de comandos para continuar o desenvolvimento:
-
-```
-> Conecte o módulo clientes.js ao Supabase
-> Crie autenticação de vendedor com Supabase Auth
-> Adicione validação de formulários em pedidos.js
-> Migre o projeto para React com Vite
-> Crie testes unitários para os módulos de pedidos
 ```
